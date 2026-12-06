@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('website_sections', function(Blueprint $t){ $t->id(); $t->foreignId('website_id')->constrained()->cascadeOnDelete(); $t->string('section_key'); $t->string('title'); $t->longText('content')->nullable(); $t->unsignedInteger('sort_order')->default(0); $t->boolean('is_visible')->default(true); $t->timestamps(); $t->unique(['website_id','section_key']); }); } public function down(): void { Schema::dropIfExists('website_sections'); } };

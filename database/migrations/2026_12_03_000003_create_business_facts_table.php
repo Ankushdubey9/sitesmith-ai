@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up(): void { Schema::create('business_facts', function(Blueprint $t){ $t->id(); $t->foreignId('business_id')->constrained()->cascadeOnDelete(); $t->foreignId('source_id')->nullable()->constrained()->nullOnDelete(); $t->string('fact_key'); $t->text('fact_value'); $t->string('status')->default('needs_confirmation'); $t->text('notes')->nullable(); $t->timestamps(); }); } public function down(): void { Schema::dropIfExists('business_facts'); } };
